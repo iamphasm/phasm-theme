@@ -2,6 +2,9 @@
 
 Theme by IamPhasm. Every change bumps `Version` in `style.css` and `PHASM_VERSION` in `functions.php`.
 
+## 1.8.0 — 2026-11-07
+- Added: sidebar widget area for pages, blog posts and the blog/category/search lists. Switch it on per type, set its width (200–480 px) and side (left/right) in Customize › PHASM sidebar; add widgets in Appearance › Widgets › Sidebar. It moves below the content on small screens and only shows when it has widgets.
+
 ## 1.7.0 — 2026-10-07
 - Added: History under the Status box on each message: when it was received, when the copy and notification e-mails went out, every answer sent (or failed), notes added or deleted, and every time it was closed or reopened — with date, time and who did it. Messages from earlier versions get their history rebuilt from what is known.
 

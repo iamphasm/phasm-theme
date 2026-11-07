@@ -4,7 +4,7 @@ Theme URI: https://github.com/iamphasm/phasm-theme
 Author: IamPhasm
 Author URI: https://github.com/iamphasm
 Description: WordPress theme for the PHASM website (cybersecurity, learning and IT). Black ink, white ground, the circuit trace between them, and a Terminal palette of night and signal green. Front page, blog archive, single post, page, search and 404 templates.
-Version: 1.7.0
+Version: 1.8.0
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
@@ -497,3 +497,29 @@ html.phasm-modal-open { overflow: hidden; }
 .contact-modal__thanks-text { margin: 0; font-size: 20px; line-height: 30px; font-weight: 500; max-width: 420px; }
 .contact-modal__logo { height: 36px; width: auto; }
 @media (max-width: 600px) { .contact-modal__panel { padding: var(--space-5) var(--space-3) var(--space-3); } }
+
+/* 1.8.0: sidebar widget area */
+.layout-sidebar { --sidebar-w: 300px; display: flex; flex-direction: column; gap: 0; }
+.layout-sidebar__main { min-width: 0; }
+.layout-sidebar__aside { padding-block: var(--space-5) var(--space-6); display: flex; flex-direction: column; gap: var(--space-5); border-top: 1px solid var(--line); }
+.layout-sidebar__main > .container, .layout-sidebar__main .container, .layout-sidebar__main .narrow { max-width: none; padding-inline: 0; }
+@media (min-width: 960px) {
+	.layout-sidebar { display: grid; grid-template-columns: minmax(0, 1fr) var(--sidebar-w); column-gap: var(--space-6); align-items: start; }
+	.layout-sidebar--left { grid-template-columns: var(--sidebar-w) minmax(0, 1fr); }
+	.layout-sidebar--left .layout-sidebar__aside { order: -1; }
+	.layout-sidebar__aside { border-top: 0; position: sticky; top: var(--space-4); }
+}
+.widget { font-size: 15px; line-height: 24px; }
+.widget-title { margin: 0 0 var(--space-3); padding-bottom: var(--space-2); border-bottom: 2px solid var(--signal-deep); color: var(--ink); }
+.widget ul, .widget ol { list-style: none; margin: 0; padding: 0; }
+.widget li { padding: var(--space-2) 0; border-bottom: 1px solid var(--line); }
+.widget li:last-child { border-bottom: 0; }
+.widget li a { text-decoration: none; }
+.widget li a:hover { color: var(--signal-deep); }
+.widget .post-date, .widget .wp-block-latest-posts__post-date { display: block; font-size: 12px; color: var(--ink-muted); }
+.widget p { margin: 0 0 var(--space-3); }
+.widget img { max-width: 100%; height: auto; }
+.widget .search-form, .widget .wp-block-search__inside-wrapper { flex: 1 1 auto; min-width: 0; }
+.widget .wp-block-search__input { min-height: 44px; padding: 0 var(--space-3); font: inherit; font-size: 14px; border: 1px solid var(--trace); border-radius: var(--radius-sm); }
+.widget .wp-block-search__button { min-height: 44px; padding: 0 var(--space-3); margin-left: var(--space-2); background: var(--ink); color: var(--on-ink); border: 0; border-radius: var(--radius-sm); font: inherit; font-weight: 600; cursor: pointer; }
+.widget .wp-block-heading, .widget h2:not(.widget-title), .widget h3 { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 var(--space-3); padding-bottom: var(--space-2); border-bottom: 2px solid var(--signal-deep); }

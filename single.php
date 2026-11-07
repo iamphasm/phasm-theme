@@ -13,6 +13,7 @@ while ( have_posts() ) :
 	$phasm_blog_url = get_option( 'page_for_posts' ) ? get_permalink( get_option( 'page_for_posts' ) ) : home_url( '/' );
 	?>
 <article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
+	<?php phasm_layout_open( 'post' ); ?>
 	<header class="narrow entry-header">
 		<nav class="breadcrumb label label--accent" aria-label="<?php esc_attr_e( 'Breadcrumb', 'phasm' ); ?>">
 			<a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'phasm' ); ?></a>
@@ -94,6 +95,7 @@ while ( have_posts() ) :
 			?>
 		</footer>
 	</div>
+	<?php phasm_layout_close( 'post' ); ?>
 </article>
 	<?php
 endwhile;

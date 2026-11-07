@@ -47,6 +47,7 @@ $phasm_blog_url = get_option( 'page_for_posts' ) ? get_permalink( get_option( 'p
 	</div>
 </section>
 
+<?php phasm_layout_open( 'archive' ); ?>
 <main class="container archive-main">
 	<?php if ( have_posts() ) : ?>
 		<?php
@@ -100,6 +101,7 @@ $phasm_blog_url = get_option( 'page_for_posts' ) ? get_permalink( get_option( 'p
 		</div>
 	<?php endif; ?>
 </main>
+<?php phasm_layout_close( 'archive' ); ?>
 
 <?php
 get_footer();

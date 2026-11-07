@@ -22,6 +22,8 @@ while ( have_posts() ) :
 		</div>
 	</section>
 
+	<?php phasm_layout_open( 'page' ); ?>
+
 	<?php if ( has_post_thumbnail() ) : ?>
 		<div class="container" style="padding-top:var(--space-5)">
 			<figure class="entry-figure"><?php the_post_thumbnail( 'phasm-wide' ); ?></figure>
@@ -43,6 +45,8 @@ while ( have_posts() ) :
 		}
 		?>
 	</div>
+
+	<?php phasm_layout_close( 'page' ); ?>
 </article>
 	<?php
 endwhile;
