@@ -4,7 +4,7 @@ Theme URI: https://github.com/iamphasm/phasm-theme
 Author: IamPhasm
 Author URI: https://github.com/iamphasm
 Description: WordPress theme for the PHASM website (cybersecurity, learning and IT). Black ink, white ground, the circuit trace between them, and a Terminal palette of night and signal green. Front page, blog archive, single post, page, search and 404 templates.
-Version: 1.8.0
+Version: 1.8.1
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
@@ -43,7 +43,7 @@ Tags: one-column, custom-logo, custom-menu, featured-images, threaded-comments, 
 	--radius-sm: 2px;
 	--radius-full: 9999px;
 
-	--container: 1200px;
+	--container: none; /* 1.8.1: full width within the browser frame */
 	--content: 720px;
 	--gutter: clamp(16px, 5vw, 64px);
 }
@@ -75,7 +75,7 @@ h1, h2, h3, h4, p, figure, blockquote { margin: 0; }
 }
 
 .container { max-width: var(--container); margin: 0 auto; padding-inline: var(--gutter); }
-.narrow { max-width: calc(var(--content) + 64px); margin: 0 auto; padding-inline: clamp(16px, 5vw, 32px); }
+.narrow { max-width: none; margin: 0 auto; padding-inline: clamp(16px, 5vw, 32px); }
 
 /* ---------- Type styles ---------- */
 .display-xl, .heading-1, .heading-2 { font-family: var(--font-display); font-weight: 400; letter-spacing: 0.02em; }

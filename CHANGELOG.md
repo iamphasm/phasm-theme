@@ -2,6 +2,9 @@
 
 Theme by IamPhasm. Every change bumps `Version` in `style.css` and `PHASM_VERSION` in `functions.php`.
 
+## 1.8.1 — 2026-11-08
+- Fixed: the page was held in a centred 1200 px column with empty space on both sides. Header, content, footer and the page/post text column now run the full width of the browser window, keeping only the side padding.
+
 ## 1.8.0 — 2026-11-07
 - Added: sidebar widget area for pages, blog posts and the blog/category/search lists. Switch it on per type, set its width (200–480 px) and side (left/right) in Customize › PHASM sidebar; add widgets in Appearance › Widgets › Sidebar. It moves below the content on small screens and only shows when it has widgets.
 
