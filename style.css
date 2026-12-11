@@ -4,7 +4,7 @@ Theme URI: https://github.com/iamphasm/phasm-theme
 Author: IamPhasm
 Author URI: https://github.com/iamphasm
 Description: WordPress theme for the PHASM website (cybersecurity, learning and IT). Black ink, white ground, the circuit trace between them, and a Terminal palette of night and signal green. Front page, blog archive, single post, page, search and 404 templates.
-Version: 1.8.1
+Version: 1.9.0
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
@@ -147,7 +147,42 @@ h1, h2, h3, h4, p, figure, blockquote { margin: 0; }
 	color: var(--on-ink); font-weight: 600; border-radius: var(--radius-sm); border-bottom: 0;
 }
 .primary-nav .menu-cta > a:hover { background: var(--ink-muted); color: var(--on-ink); }
-.primary-nav .sub-menu { display: none; }
+
+/* Dropdown submenus: a parent item reveals its child pages on hover/focus. */
+.primary-nav .menu-item-has-children,
+.primary-nav .page_item_has_children { position: relative; }
+.primary-nav .menu-item-has-children > a,
+.primary-nav .page_item_has_children > a { display: inline-flex; align-items: center; gap: 6px; }
+.primary-nav .menu-item-has-children > a::after,
+.primary-nav .page_item_has_children > a::after {
+	content: ""; width: 7px; height: 7px; margin-top: -3px;
+	border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+	transform: rotate(45deg); transition: transform 0.15s ease;
+}
+.primary-nav .sub-menu,
+.primary-nav .children {
+	display: block; position: absolute; top: 100%; left: 0; z-index: 50;
+	min-width: 210px; margin: 0; padding: var(--space-1);
+	flex-direction: column; align-items: stretch; gap: 0;
+	background: var(--surface-000); border: 1px solid var(--line); border-radius: var(--radius-sm);
+	box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+	opacity: 0; visibility: hidden; transform: translateY(4px);
+	transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
+}
+.primary-nav .menu-item-has-children:hover > .sub-menu,
+.primary-nav .menu-item-has-children:focus-within > .sub-menu,
+.primary-nav .page_item_has_children:hover > .children,
+.primary-nav .page_item_has_children:focus-within > .children {
+	opacity: 1; visibility: visible; transform: translateY(0);
+}
+.primary-nav .menu-item-has-children:hover > a::after,
+.primary-nav .menu-item-has-children:focus-within > a::after,
+.primary-nav .page_item_has_children:hover > a::after,
+.primary-nav .page_item_has_children:focus-within > a::after { transform: rotate(225deg); margin-top: 2px; }
+.primary-nav .sub-menu a,
+.primary-nav .children a { padding: 9px 12px; font-weight: 500; white-space: nowrap; border-bottom: 0; }
+.primary-nav .sub-menu a:hover,
+.primary-nav .children a:hover { background: var(--surface-100); color: var(--ink); }
 
 @media (max-width: 782px) {
 	.menu-toggle { display: inline-flex; }
@@ -156,7 +191,14 @@ h1, h2, h3, h4, p, figure, blockquote { margin: 0; }
 	.primary-nav ul { flex-direction: column; align-items: stretch; gap: 0; }
 	.primary-nav a { padding: 12px 0; border-bottom: 1px solid var(--line); }
 	.primary-nav .menu-cta > a { margin: var(--space-3) 0 0; text-align: center; }
-	.primary-nav .sub-menu { display: block; padding-left: var(--space-3); }
+	.primary-nav .sub-menu,
+	.primary-nav .children {
+		position: static; opacity: 1; visibility: visible; transform: none;
+		min-width: 0; padding: 0 0 0 var(--space-3);
+		border: 0; border-radius: 0; box-shadow: none;
+	}
+	.primary-nav .menu-item-has-children > a::after,
+	.primary-nav .page_item_has_children > a::after { display: none; }
 }
 
 /* ---------- Trace motif ---------- */
@@ -523,3 +565,46 @@ html.phasm-modal-open { overflow: hidden; }
 .widget .wp-block-search__input { min-height: 44px; padding: 0 var(--space-3); font: inherit; font-size: 14px; border: 1px solid var(--trace); border-radius: var(--radius-sm); }
 .widget .wp-block-search__button { min-height: 44px; padding: 0 var(--space-3); margin-left: var(--space-2); background: var(--ink); color: var(--on-ink); border: 0; border-radius: var(--radius-sm); font: inherit; font-weight: 600; cursor: pointer; }
 .widget .wp-block-heading, .widget h2:not(.widget-title), .widget h3 { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 var(--space-3); padding-bottom: var(--space-2); border-bottom: 2px solid var(--signal-deep); }
+
+/* =========================================================
+   1.9.0: Meridian skin — an alternate look.
+   Warm-neutral paper ground, deep indigo accent, steel-blue
+   on the dark bands, and a serif display face. A quieter,
+   editorial, minimalist counterpoint to the Terminal look.
+   Pick it in Customize › PHASM style. Because the whole theme
+   is built on these tokens, overriding them here re-colours
+   everything; a handful of type rules follow for the headlines.
+   ========================================================= */
+body.skin-meridian {
+	/* Neutrals */
+	--surface-000: #fcfcfd;
+	--surface-100: #f1f2f5;
+	--surface-200: #e3e6eb;
+	--line: #d6dae1;
+	--ink: #15171c;
+	--ink-muted: #565b66;
+	--trace: #565b66;
+	--on-ink: #fcfcfd;
+	--focus: #15171c;
+
+	/* Accent group: dark bands + the "signal" highlight */
+	--night: #10131a;        /* hero, CTA and archive-header bands */
+	--night-panel: #191d27;  /* panels on dark ground */
+	--night-line: #2c323f;   /* borders on dark ground */
+	--night-muted: #aab2c0;  /* secondary text on dark (≈9:1) */
+	--signal: #8aaee0;       /* accent on dark: steel blue (≈8:1) */
+	--signal-deep: #27417a;  /* accent on paper: indigo (≈8.5:1) */
+
+	/* Editorial display face (system serif, no extra font load) */
+	--font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+}
+
+/* Let the serif headlines breathe: drop the techno uppercase + tracking. */
+body.skin-meridian .display-xl { text-transform: none; letter-spacing: -0.01em; }
+body.skin-meridian .heading-1,
+body.skin-meridian .heading-2,
+body.skin-meridian .section-title { letter-spacing: 0; }
+/* Hairline weight to match the calmer palette. */
+body.skin-meridian .section--inverse { border-top-width: 1px; }
+body.skin-meridian .page-head.band-dark { border-bottom-width: 1px; }
+body.skin-meridian .contact-modal { border-top-width: 2px; }

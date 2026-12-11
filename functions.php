@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PHASM_VERSION', '1.8.1' ); // Keep in sync with "Version" in style.css.
+define( 'PHASM_VERSION', '1.9.0' ); // Keep in sync with "Version" in style.css.
 
 /**
  * Theme setup.
@@ -150,6 +150,35 @@ function phasm_logo( $height = 40 ) {
 function phasm_show_site_title() {
 	return (bool) get_theme_mod( 'phasm_show_site_title', false );
 }
+
+/**
+ * Available front-end looks (skins): slug => label.
+ * Each look is a palette defined at the end of style.css (body.skin-<slug>).
+ * To add one: add it here and add a `body.skin-<slug>` block in style.css.
+ */
+function phasm_skins() {
+	return array(
+		'terminal' => __( 'Terminal — dark ground, signal green (default)', 'phasm' ),
+		'meridian' => __( 'Meridian — warm paper, deep indigo, serif (minimalist)', 'phasm' ),
+	);
+}
+
+/**
+ * The chosen look, validated against phasm_skins().
+ */
+function phasm_skin() {
+	$skin = get_theme_mod( 'phasm_skin', 'terminal' );
+	return array_key_exists( $skin, phasm_skins() ) ? $skin : 'terminal';
+}
+
+/**
+ * Tag <body> with the chosen look, so the right palette applies.
+ */
+function phasm_skin_body_class( $classes ) {
+	$classes[] = 'skin-' . phasm_skin();
+	return $classes;
+}
+add_filter( 'body_class', 'phasm_skin_body_class' );
 
 /**
  * Inline SVG icons (2px stroke, square caps).

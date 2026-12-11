@@ -230,6 +230,32 @@ function phasm_customize_register( $wp_customize ) {
 		)
 	);
 
+	// PHASM style: pick the overall look (skin).
+	$wp_customize->add_section(
+		'phasm_style',
+		array(
+			'title'       => __( 'PHASM style', 'phasm' ),
+			'priority'    => 29,
+			'description' => __( 'Pick the overall look. Terminal is the original dark-and-signal-green design; Meridian is a lighter, minimalist editorial look in warm paper, deep indigo and a serif display face.', 'phasm' ),
+		)
+	);
+	$wp_customize->add_setting(
+		'phasm_skin',
+		array(
+			'default'           => 'terminal',
+			'sanitize_callback' => 'phasm_sanitize_skin',
+		)
+	);
+	$wp_customize->add_control(
+		'phasm_skin',
+		array(
+			'label'   => __( 'Look', 'phasm' ),
+			'type'    => 'radio',
+			'choices' => phasm_skins(),
+			'section' => 'phasm_style',
+		)
+	);
+
 	// Site Identity: show or hide the site title next to the logo.
 	$wp_customize->add_setting(
 		'phasm_show_site_title',
@@ -268,6 +294,13 @@ add_action( 'customize_register', 'phasm_customize_register' );
  */
 function phasm_sanitize_checkbox( $checked ) {
 	return ( isset( $checked ) && true === (bool) $checked );
+}
+
+/**
+ * Only allow a skin slug defined in phasm_skins().
+ */
+function phasm_sanitize_skin( $value ) {
+	return array_key_exists( $value, phasm_skins() ) ? $value : 'terminal';
 }
 
 /**

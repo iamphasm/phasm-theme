@@ -2,6 +2,10 @@
 
 Theme by IamPhasm. Every change bumps `Version` in `style.css` and `PHASM_VERSION` in `functions.php`.
 
+## 1.9.0 — 2026-12-11
+- Added: a second look, "Meridian" — a lighter, minimalist editorial style in warm paper, deep indigo and a serif display face, as a counterpoint to the original dark "Terminal" look. Switch between them in Customize › PHASM style. The look re-colours the whole site (header, bands, buttons, cards, footer) and is remembered per site.
+- Added: dropdown menus. When a menu item has child pages below it, hovering (or tabbing to) the parent opens its subpages in a dropdown, with a small caret marking which items have one. Inside the mobile menu the subpages stay listed, indented, under their parent. Works with an assigned menu and with the automatic page menu.
+
 ## 1.8.1 — 2026-11-08
 - Fixed: the page was held in a centred 1200 px column with empty space on both sides. Header, content, footer and the page/post text column now run the full width of the browser window, keeping only the side padding.
 
