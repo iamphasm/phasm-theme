@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PHASM_VERSION', '1.9.0' ); // Keep in sync with "Version" in style.css.
+define( 'PHASM_VERSION', '1.10.0' ); // Keep in sync with "Version" in style.css.
 
 /**
  * Theme setup.
@@ -79,6 +79,10 @@ function phasm_assets() {
 	wp_enqueue_style( 'phasm-fonts', phasm_fonts_url(), array(), null );
 	wp_enqueue_style( 'phasm-style', get_stylesheet_uri(), array( 'phasm-fonts' ), PHASM_VERSION );
 	wp_enqueue_script( 'phasm-nav', get_template_directory_uri() . '/assets/js/navigation.js', array(), PHASM_VERSION, true );
+
+	if ( is_front_page() && 'carousel' === phasm_hero_layout() && count( phasm_hero_slides() ) > 1 ) {
+		wp_enqueue_script( 'phasm-hero-carousel', get_template_directory_uri() . '/assets/js/hero-carousel.js', array(), PHASM_VERSION, true );
+	}
 
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
 		wp_enqueue_script( 'comment-reply' );
@@ -160,7 +164,36 @@ function phasm_skins() {
 	return array(
 		'terminal' => __( 'Terminal — dark ground, signal green (default)', 'phasm' ),
 		'meridian' => __( 'Meridian — warm paper, deep indigo, serif (minimalist)', 'phasm' ),
+		'ember'    => __( 'Ember — warm charcoal & amber, rounded, bold sans (modern)', 'phasm' ),
 	);
+}
+
+/**
+ * Hero layout on the front page: 'text_image' or 'carousel'.
+ */
+function phasm_hero_layout() {
+	return 'carousel' === get_theme_mod( 'hero_layout', 'text_image' ) ? 'carousel' : 'text_image';
+}
+
+/**
+ * Hero carousel images, in order, as attachment IDs.
+ * Falls back to the single hero image when no slides are set.
+ */
+function phasm_hero_slides() {
+	$ids = array();
+	for ( $i = 1; $i <= 5; $i++ ) {
+		$id = (int) get_theme_mod( "hero_slide_{$i}", 0 );
+		if ( $id ) {
+			$ids[] = $id;
+		}
+	}
+	if ( ! $ids ) {
+		$fallback = (int) phasm_mod( 'hero_image' );
+		if ( $fallback ) {
+			$ids[] = $fallback;
+		}
+	}
+	return $ids;
 }
 
 /**

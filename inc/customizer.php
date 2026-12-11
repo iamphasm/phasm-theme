@@ -274,18 +274,60 @@ function phasm_customize_register( $wp_customize ) {
 		)
 	);
 
+	// Hero layout: text beside one image, or a rotating image carousel.
+	$wp_customize->add_setting(
+		'hero_layout',
+		array(
+			'default'           => 'text_image',
+			'sanitize_callback' => 'phasm_sanitize_hero_layout',
+		)
+	);
+	$wp_customize->add_control(
+		'hero_layout',
+		array(
+			'label'       => __( 'Hero layout', 'phasm' ),
+			'description' => __( '“Text with image” shows the headline beside one image. “Image carousel” shows the headline over a set of rotating images (add two or more below).', 'phasm' ),
+			'type'        => 'radio',
+			'choices'     => array(
+				'text_image' => __( 'Text with image', 'phasm' ),
+				'carousel'   => __( 'Image carousel', 'phasm' ),
+			),
+			'section'     => 'phasm_hero',
+			'priority'    => 1,
+		)
+	);
+
 	$wp_customize->add_setting( 'hero_image', array( 'default' => 0, 'sanitize_callback' => 'absint' ) );
 	$wp_customize->add_control(
 		new WP_Customize_Media_Control(
 			$wp_customize,
 			'hero_image',
 			array(
-				'label'     => __( 'Hero image (4:3)', 'phasm' ),
-				'section'   => 'phasm_hero',
-				'mime_type' => 'image',
+				'label'       => __( 'Hero image (4:3)', 'phasm' ),
+				'description' => __( 'Used in the “Text with image” layout.', 'phasm' ),
+				'section'     => 'phasm_hero',
+				'mime_type'   => 'image',
 			)
 		)
 	);
+
+	// Carousel images (used in the “Image carousel” layout).
+	for ( $i = 1; $i <= 5; $i++ ) {
+		$wp_customize->add_setting( "hero_slide_{$i}", array( 'default' => 0, 'sanitize_callback' => 'absint' ) );
+		$wp_customize->add_control(
+			new WP_Customize_Media_Control(
+				$wp_customize,
+				"hero_slide_{$i}",
+				array(
+					/* translators: %d: image number */
+					'label'       => sprintf( __( 'Carousel image %d', 'phasm' ), $i ),
+					'description' => 1 === $i ? __( 'Shown when the hero layout is “Image carousel”. Landscape images work best. Add two or more to make it rotate.', 'phasm' ) : '',
+					'section'     => 'phasm_hero',
+					'mime_type'   => 'image',
+				)
+			)
+		);
+	}
 }
 add_action( 'customize_register', 'phasm_customize_register' );
 
@@ -301,6 +343,13 @@ function phasm_sanitize_checkbox( $checked ) {
  */
 function phasm_sanitize_skin( $value ) {
 	return array_key_exists( $value, phasm_skins() ) ? $value : 'terminal';
+}
+
+/**
+ * Only allow a known hero layout.
+ */
+function phasm_sanitize_hero_layout( $value ) {
+	return in_array( $value, array( 'text_image', 'carousel' ), true ) ? $value : 'text_image';
 }
 
 /**

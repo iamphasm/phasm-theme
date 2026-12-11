@@ -2,6 +2,10 @@
 
 Theme by IamPhasm. Every change bumps `Version` in `style.css` and `PHASM_VERSION` in `functions.php`.
 
+## 1.10.0 — 2026-12-11
+- Added: a third look, "Ember" — a warmer, more modern style in warm charcoal and amber, with rounded corners, soft-elevated cards and a bold geometric sans. Pick it in Customize › PHASM style.
+- Added: hero layout choice in Customize › PHASM front page › Hero. "Text with image" keeps the headline beside one image; "Image carousel" lays the headline over a set of rotating images (add up to five). The carousel auto-rotates with arrows and dots, pauses on hover/focus, and holds still for visitors who prefer reduced motion. The hero is more compact overall.
+
 ## 1.9.0 — 2026-12-11
 - Added: a second look, "Meridian" — a lighter, minimalist editorial style in warm paper, deep indigo and a serif display face, as a counterpoint to the original dark "Terminal" look. Switch between them in Customize › PHASM style. The look re-colours the whole site (header, bands, buttons, cards, footer) and is remembered per site.
 - Added: dropdown menus. When a menu item has child pages below it, hovering (or tabbing to) the parent opens its subpages in a dropdown, with a small caret marking which items have one. Inside the mobile menu the subpages stay listed, indented, under their parent. Works with an assigned menu and with the automatic page menu.
