@@ -35,6 +35,50 @@ function phasm_contact_assets() {
 add_action( 'wp_enqueue_scripts', 'phasm_contact_assets' );
 
 /**
+ * The inner fields of the contact form, shared by the pop-up modal and the
+ * Contact page template. $uid keeps the field ids unique when more than one
+ * contact form appears on the same page (e.g. the modal and the page form).
+ */
+function phasm_contact_form_inner( $uid = 'modal' ) {
+	$p = 'phasm-' . sanitize_html_class( $uid ) . '-';
+	?>
+	<input type="hidden" name="action" value="phasm_contact">
+	<input type="hidden" name="nonce" value="<?php echo esc_attr( wp_create_nonce( 'phasm_contact' ) ); ?>">
+	<div class="contact-form__hp" aria-hidden="true">
+		<label for="<?php echo esc_attr( $p . 'website' ); ?>">Website</label>
+		<input type="text" id="<?php echo esc_attr( $p . 'website' ); ?>" name="website" tabindex="-1" autocomplete="off">
+	</div>
+
+	<p class="contact-form__field">
+		<label for="<?php echo esc_attr( $p . 'name' ); ?>"><?php esc_html_e( 'Name', 'phasm' ); ?></label>
+		<input type="text" id="<?php echo esc_attr( $p . 'name' ); ?>" name="name" required maxlength="100" autocomplete="name">
+	</p>
+	<div class="contact-form__row">
+		<p class="contact-form__field">
+			<label for="<?php echo esc_attr( $p . 'email' ); ?>"><?php esc_html_e( 'E-mail', 'phasm' ); ?></label>
+			<input type="email" id="<?php echo esc_attr( $p . 'email' ); ?>" name="email" required maxlength="190" autocomplete="email">
+		</p>
+		<p class="contact-form__field">
+			<label for="<?php echo esc_attr( $p . 'phone' ); ?>"><?php esc_html_e( 'Phone', 'phasm' ); ?></label>
+			<input type="tel" id="<?php echo esc_attr( $p . 'phone' ); ?>" name="phone" maxlength="40" autocomplete="tel">
+		</p>
+	</div>
+	<p class="contact-form__field">
+		<label for="<?php echo esc_attr( $p . 'message' ); ?>"><?php esc_html_e( 'Message', 'phasm' ); ?></label>
+		<textarea id="<?php echo esc_attr( $p . 'message' ); ?>" name="message" rows="6" required maxlength="<?php echo (int) PHASM_MESSAGE_MAX; ?>" aria-describedby="<?php echo esc_attr( $p . 'count' ); ?>"></textarea>
+		<span id="<?php echo esc_attr( $p . 'count' ); ?>" class="contact-form__count" aria-live="polite">0 / <?php echo (int) PHASM_MESSAGE_MAX; ?></span>
+	</p>
+
+	<p class="contact-form__status" role="alert"></p>
+
+	<div class="contact-form__actions">
+		<button type="submit" class="btn btn--primary"><?php esc_html_e( 'Send', 'phasm' ); ?> <?php echo phasm_icon( 'arrow-right' ); // phpcs:ignore ?></button>
+		<button type="reset" class="btn btn--outline"><?php esc_html_e( 'Reset', 'phasm' ); ?></button>
+	</div>
+	<?php
+}
+
+/**
  * Modal markup, printed once at the end of every page.
  */
 function phasm_contact_modal() {
@@ -51,39 +95,7 @@ function phasm_contact_modal() {
 				<h2 id="phasm-contact-title" class="heading-2"><?php echo esc_html( phasm_mod( 'cta_title' ) ); ?></h2>
 
 				<form class="contact-form" novalidate>
-					<input type="hidden" name="action" value="phasm_contact">
-					<input type="hidden" name="nonce" value="<?php echo esc_attr( wp_create_nonce( 'phasm_contact' ) ); ?>">
-					<div class="contact-form__hp" aria-hidden="true">
-						<label for="phasm-website">Website</label>
-						<input type="text" id="phasm-website" name="website" tabindex="-1" autocomplete="off">
-					</div>
-
-					<p class="contact-form__field">
-						<label for="phasm-name"><?php esc_html_e( 'Name:', 'phasm' ); ?></label>
-						<input type="text" id="phasm-name" name="name" required maxlength="100" autocomplete="name">
-					</p>
-					<div class="contact-form__row">
-						<p class="contact-form__field">
-							<label for="phasm-email"><?php esc_html_e( 'E-mail', 'phasm' ); ?></label>
-							<input type="email" id="phasm-email" name="email" required maxlength="190" autocomplete="email">
-						</p>
-						<p class="contact-form__field">
-							<label for="phasm-phone"><?php esc_html_e( 'Phone', 'phasm' ); ?></label>
-							<input type="tel" id="phasm-phone" name="phone" maxlength="40" autocomplete="tel">
-						</p>
-					</div>
-					<p class="contact-form__field">
-						<label for="phasm-message"><?php esc_html_e( 'Message', 'phasm' ); ?></label>
-						<textarea id="phasm-message" name="message" rows="6" required maxlength="<?php echo (int) PHASM_MESSAGE_MAX; ?>" aria-describedby="phasm-count"></textarea>
-						<span id="phasm-count" class="contact-form__count" aria-live="polite">0 / <?php echo (int) PHASM_MESSAGE_MAX; ?></span>
-					</p>
-
-					<p class="contact-form__status" role="alert"></p>
-
-					<div class="contact-form__actions">
-						<button type="submit" class="btn btn--primary"><?php esc_html_e( 'Send', 'phasm' ); ?> <?php echo phasm_icon( 'arrow-right' ); // phpcs:ignore ?></button>
-						<button type="reset" class="btn btn--outline"><?php esc_html_e( 'Reset', 'phasm' ); ?></button>
-					</div>
+					<?php phasm_contact_form_inner( 'modal' ); ?>
 				</form>
 			</div>
 

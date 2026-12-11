@@ -4,7 +4,7 @@ Theme URI: https://github.com/iamphasm/phasm-theme
 Author: IamPhasm
 Author URI: https://github.com/iamphasm
 Description: WordPress theme for the PHASM website (cybersecurity, learning and IT). Black ink, white ground, the circuit trace between them, and a Terminal palette of night and signal green. Front page, blog archive, single post, page, search and 404 templates.
-Version: 1.10.0
+Version: 1.11.0
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
@@ -714,3 +714,47 @@ body.skin-ember .contact-modal { border-radius: var(--radius-sm); }
 body.skin-ember .module--dark .service-card,
 body.skin-ember .module--dark .post-card,
 body.skin-ember .band-dark .post-card { background: var(--night-panel); border-color: var(--night-line); box-shadow: none; }
+
+/* =========================================================
+   1.11.0: About layout tidy + page templates
+   (Full-width page, Contact page, About page).
+   ========================================================= */
+
+/* Front-page About: a tidy, capped two-column block (heading + body)
+   instead of two halves sprawling across the full-width layout. */
+#about .grid-2 {
+	max-width: 1120px; margin-inline: auto;
+	grid-template-columns: minmax(200px, 300px) minmax(0, 1fr);
+	gap: var(--space-4) var(--space-6); align-items: start;
+}
+@media (max-width: 782px) {
+	#about .grid-2 { grid-template-columns: 1fr; gap: var(--space-3); }
+}
+
+/* Shared readable intro measure for the page templates */
+.page-intro { max-width: 720px; margin: 0 0 var(--space-5); }
+
+/* Full-width page template */
+.page-fullwidth__figure { margin-bottom: var(--space-5); }
+.page-fullwidth .entry-content--wide { max-width: none; }
+
+/* Contact page template */
+.contact-page__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); align-items: start; }
+@media (min-width: 880px) {
+	.contact-page__grid--split { grid-template-columns: minmax(240px, 320px) minmax(0, 1fr); gap: var(--space-6) clamp(32px, 6vw, 80px); }
+}
+.contact-page__details { display: flex; flex-direction: column; gap: var(--space-4); }
+.contact-detail { display: flex; flex-direction: column; gap: 2px; }
+.contact-detail .label { color: var(--ink-muted); }
+.contact-detail a { font-size: 18px; text-decoration: none; }
+.contact-detail a:hover { color: var(--signal-deep); }
+.contact-detail .muted { white-space: pre-line; }
+.contact-page__form { max-width: 640px; }
+.contact-page__form .contact-form { margin-top: 0; }
+.contact-form__done { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); padding: var(--space-5); background: var(--surface-100); border: 1px solid var(--line); border-top: 4px solid var(--signal); }
+.contact-form__done[hidden] { display: none; }
+.contact-form__done .contact-modal__thanks-text { margin: 0; font-size: 20px; line-height: 30px; font-weight: 500; }
+.contact-form__done .contact-modal__logo { height: 36px; width: auto; }
+
+/* About page template */
+.about-page__body { max-width: 760px; }

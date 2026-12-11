@@ -2,6 +2,10 @@
 
 Theme by IamPhasm. Every change bumps `Version` in `style.css` and `PHASM_VERSION` in `functions.php`.
 
+## 1.11.0 — 2026-12-11
+- Added: three page templates, selectable under Page Attributes › Template when editing a page. "PHASM — Contact page" shows your contact details beside a contact form (same inbox and e-mails as the pop-up form). "PHASM — About page" gives a dark intro band, a readable content column and a "Start a conversation" call to action. "PHASM — Full-width page" drops the heading band and sidebar so the content runs the full width — good for landing pages.
+- Changed: the front page's About section no longer stretches across the whole width; its heading and text now sit in a tidy, centred two-column block.
+
 ## 1.10.0 — 2026-12-11
 - Added: a third look, "Ember" — a warmer, more modern style in warm charcoal and amber, with rounded corners, soft-elevated cards and a bold geometric sans. Pick it in Customize › PHASM style.
 - Added: hero layout choice in Customize › PHASM front page › Hero. "Text with image" keeps the headline beside one image; "Image carousel" lays the headline over a set of rotating images (add up to five). The carousel auto-rotates with arrows and dots, pauses on hover/focus, and holds still for visitors who prefer reduced motion. The hero is more compact overall.
