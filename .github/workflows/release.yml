@@ -14,7 +14,7 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Check tag matches theme version
         run: |
@@ -34,7 +34,7 @@ jobs:
           cd build && zip -rq ../phasm.zip phasm
 
       - name: Publish release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: phasm.zip
           generate_release_notes: true
